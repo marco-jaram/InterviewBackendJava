@@ -1,0 +1,614 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Java Backend Prep · Checklist de aprendizaje</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f1f5f9;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            padding: 2rem 1.5rem;
+            color: #0f172a;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* header */
+        .header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1e293b, #2d4a6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .sub {
+            color: #334155;
+            font-size: 0.9rem;
+            border-bottom: 2px solid #cbd5e1;
+            display: inline-block;
+            padding-bottom: 0.3rem;
+        }
+
+        /* progress section */
+        .progress-panel {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .progress-stats {
+            display: flex;
+            align-items: baseline;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .stats-badge {
+            background: #eef2ff;
+            border-radius: 2rem;
+            padding: 0.3rem 1rem;
+            font-weight: 600;
+            color: #1e3a8a;
+        }
+
+        .progress-bar-container {
+            flex: 2;
+            min-width: 180px;
+            background: #e2e8f0;
+            border-radius: 1rem;
+            height: 0.7rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: #3b82f6;
+            width: 0%;
+            height: 100%;
+            border-radius: 1rem;
+            transition: width 0.25s ease;
+        }
+
+        .reset-progress {
+            background: none;
+            border: 1px solid #cbd5e1;
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+            color: #475569;
+        }
+
+        .reset-progress:hover {
+            background: #fee2e2;
+            border-color: #f87171;
+            color: #b91c1c;
+        }
+
+        /* toolbar filters */
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin: 1.5rem 0;
+        }
+
+        .search-box {
+            flex: 2;
+            min-width: 200px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border-radius: 2rem;
+            border: 1px solid #cbd5e1;
+            font-size: 0.95rem;
+            outline: none;
+            background: #f8fafc;
+        }
+
+        .search-box input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 2px #bfdbfe;
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            align-items: center;
+        }
+
+        .cat-btn, .status-filter {
+            background: #e2e8f0;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: 500;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #1e293b;
+        }
+
+        .cat-btn.active, .status-filter.active {
+            background: #1e3a8a;
+            color: white;
+            box-shadow: 0 2px 8px rgba(30,58,138,0.3);
+        }
+
+        .status-filter {
+            background: #e2e8f0;
+        }
+
+        /* grid cards */
+        .questions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 1.25rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            transition: transform 0.1s, box-shadow 0.2s;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #e2e8f0;
+        }
+
+        .card-header {
+            padding: 1rem 1.2rem 0.5rem 1.2rem;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .question-info {
+            flex: 1;
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            margin-bottom: 0.5rem;
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 1rem;
+            line-height: 1.4;
+            color: #0c4a6e;
+        }
+
+        /* checkbox de aprendizaje */
+        .learn-check {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.2rem;
+            cursor: pointer;
+            background: #f8fafc;
+            padding: 0.3rem 0.6rem;
+            border-radius: 2rem;
+            transition: background 0.1s;
+        }
+
+        .learn-check:hover {
+            background: #e2e8f0;
+        }
+
+        .learn-check input {
+            width: 1.2rem;
+            height: 1.2rem;
+            cursor: pointer;
+            accent-color: #3b82f6;
+        }
+
+        .learn-check span {
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #475569;
+        }
+
+        details {
+            margin: 0;
+            background: #f9fafb;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        summary {
+            padding: 0.8rem 1.2rem;
+            font-weight: 600;
+            color: #2563eb;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            user-select: none;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::before {
+            content: "📘";
+            font-size: 1rem;
+        }
+
+        details[open] summary::before {
+            content: "📖";
+        }
+
+        .answer-content {
+            padding: 0.8rem 1.2rem 1.2rem 1.2rem;
+            border-top: 1px solid #e2e8f0;
+            background: white;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: #1e293b;
+        }
+
+        .answer-content pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 0.8rem;
+            border-radius: 12px;
+            overflow-x: auto;
+            font-size: 0.8rem;
+            margin: 0.6rem 0;
+        }
+
+        .empty-state {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 3rem;
+            background: white;
+            border-radius: 2rem;
+            color: #475569;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 2.5rem;
+            font-size: 0.8rem;
+            color: #475569;
+            border-top: 1px solid #cbd5e1;
+            padding-top: 1.5rem;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 1rem;
+            }
+            .questions-grid {
+                grid-template-columns: 1fr;
+            }
+            .toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .progress-panel {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>📚 Java Backend Interview · Checklist</h1>
+        <div class="sub">✅ Marca las preguntas que ya dominas — seguimiento automático</div>
+    </div>
+
+    <!-- Panel de progreso -->
+    <div class="progress-panel">
+        <div class="progress-stats">
+            <span class="stats-badge" id="learnedCount">0</span>
+            <span> / </span>
+            <span id="totalCount">0</span>
+            <span>aprendidas</span>
+        </div>
+        <div class="progress-bar-container">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <button class="reset-progress" id="resetProgressBtn">🗑️ Reiniciar progreso</button>
+    </div>
+
+    <div class="toolbar">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 Buscar preguntas (concepto, categoría, respuesta...)">
+        </div>
+        <div class="filter-buttons" id="categoriesContainer">
+            <!-- categorías dinámicas -->
+        </div>
+        <div class="filter-buttons">
+            <button class="status-filter active" data-status="all">📋 Todas</button>
+            <button class="status-filter" data-status="pending">⏳ Pendientes</button>
+            <button class="status-filter" data-status="learned">✅ Aprendidas</button>
+        </div>
+    </div>
+
+    <div id="questionsContainer" class="questions-grid"></div>
+    <div class="footer-note">
+        💡 Cada respuesta está oculta dentro de <code>&lt;details&gt;</code> → haz clic en "📘 Ver respuesta".<br>
+        ✔️ Marca el checkbox "Aprendida" cuando te sientas cómodo con la pregunta. El progreso se guarda automáticamente.
+    </div>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // BASE DE DATOS DE PREGUNTAS (extraídas de los PDFs)
+    // --------------------------------------------------------------
+    const questionsData = [
+        // JAVA CORE
+        { id: 0, category: "Java Core", question: "¿Qué diferencias hay entre ‘int’ e ‘Integer’ en Java?", answer: "<p><strong>int</strong> es un tipo primitivo (valor numérico directo, más eficiente, no puede ser <code>null</code>).</p><p><strong>Integer</strong> es una clase wrapper (objeto, puede ser <code>null</code>, útil para colecciones como <code>ArrayList&lt;Integer&gt;</code>).</p>" },
+        { id: 1, category: "Java Core", question: "Explica qué significa 'compilar y ejecutar' un programa Java.", answer: "<p><strong>Compilar:</strong> <code>javac MiPrograma.java</code> → genera <code>MiPrograma.class</code> (bytecode).</p><p><strong>Ejecutar:</strong> <code>java MiPrograma</code> → la JVM interpreta el bytecode.</p>" },
+        { id: 2, category: "Java Core", question: "¿Qué es JVM, JRE y JDK?", answer: "<p><strong>JVM</strong> (Java Virtual Machine): ejecuta el bytecode.<br><strong>JRE</strong> (Java Runtime Environment): JVM + librerías básicas.<br><strong>JDK</strong> (Java Development Kit): JRE + herramientas de desarrollo.</p>" },
+        { id: 3, category: "Java Core", question: "¿Cómo funciona el garbage collector en Java?", answer: "<p>Libera automáticamente memoria de objetos inalcanzables. Se activa cuando la memoria es baja. <code>System.gc()</code> es solo sugerencia.</p>" },
+        { id: 4, category: "Java Core", question: "Modificadores ‘public’, ‘private’, ‘protected’ y default", answer: "<p><strong>public</strong>: cualquier clase.<br><strong>private</strong>: misma clase.<br><strong>protected</strong>: mismo paquete + subclases.<br><strong>default</strong>: solo dentro del mismo paquete.</p>" },
+        { id: 5, category: "Java Core", question: "Diferencia entre ‘==’ y el método ‘equals()’", answer: "<p><code>==</code> compara referencias (objetos) o valores primitivos.<br><code>equals()</code> compara contenido (debe sobrescribirse).</p>" },
+        { id: 6, category: "Java Core", question: "Method overloading vs method overriding", answer: "<p><strong>Overloading</strong>: mismo nombre, diferentes parámetros.<br><strong>Overriding</strong>: redefinir método de superclase (misma firma).</p>" },
+        { id: 7, category: "Java Core", question: "¿Qué hace la palabra clave ‘static’?", answer: "<p>Pertenece a la clase, no a la instancia. Ej: <code>static int contador</code>, método estático.</p>" },
+        { id: 8, category: "Java Core", question: "Diferencia entre clase abstracta e interfaz", answer: "<p><strong>Abstracta</strong>: puede tener estado y métodos concretos.<br><strong>Interfaz</strong>: métodos abstractos (hoy default/static). Implementación múltiple.</p>" },
+        { id: 9, category: "Java Core", question: "4 pilares de la POO con ejemplos", answer: "<p>Abstracción, Encapsulación, Herencia (<code>extends</code>), Polimorfismo (<code>Animal a = new Perro()</code>).</p>" },
+        { id: 10, category: "Java Core", question: "Diferencia entre String, StringBuilder y StringBuffer", answer: "<p><strong>String</strong> inmutable; <strong>StringBuilder</strong> rápido no sincronizado; <strong>StringBuffer</strong> thread-safe.</p>" },
+        { id: 11, category: "Java Core", question: "Checked vs Unchecked exception", answer: "<p><strong>Checked</strong> (IOException): obliga a manejar. <strong>Unchecked</strong> (RuntimeException): opcional.</p>" },
+        { id: 12, category: "Java Core", question: "¿Cómo funciona HashMap internamente?", answer: "<p>Array de buckets + hashCode/equals. Colisiones: lista enlazada → árbol rojo-negro.</p>" },
+        // ALGORITMOS
+        { id: 13, category: "Algoritmos", question: "Two Sum (HashMap)", answer: "<p>Recorrer array, guardar complemento en mapa. O(n).</p><pre><code>Map&lt;Integer,Integer&gt; map = new HashMap<>();\nfor(int i=0;i&lt;nums.length;i++){\n    int comp = target-nums[i];\n    if(map.containsKey(comp)) return new int[]{map.get(comp),i};\n    map.put(nums[i],i);\n}</code></pre>" },
+        { id: 14, category: "Algoritmos", question: "Kadane's Algorithm (Maximum Subarray)", answer: "<pre><code>int maxSoFar = nums[0], maxEnd = nums[0];\nfor(int i=1;i&lt;nums.length;i++){\n    maxEnd = Math.max(nums[i], maxEnd+nums[i]);\n    maxSoFar = Math.max(maxSoFar, maxEnd);\n}\nreturn maxSoFar;</code></pre>" },
+        { id: 15, category: "Algoritmos", question: "Binary Search en array ordenado", answer: "<pre><code>int left=0, right=nums.length-1;\nwhile(left<=right){\n    int mid = left+(right-left)/2;\n    if(nums[mid]==target) return mid;\n    else if(nums[mid]&lt;target) left=mid+1;\n    else right=mid-1;\n}\nreturn -1;</code></pre>" },
+        { id: 16, category: "Algoritmos", question: "Detectar ciclo en lista enlazada (Floyd)", answer: "<p>Dos punteros (lento/rápido). Si se encuentran → ciclo.</p>" },
+        { id: 17, category: "Algoritmos", question: "Valid Parentheses (Stack)", answer: "<pre><code>Stack&lt;Character&gt; stack = new Stack<>();\nfor(char c: s.toCharArray()){\n    if(c=='('||c=='{'||c=='[') stack.push(c);\n    else if(c==')' && !stack.isEmpty() && stack.peek()=='(') stack.pop();\n    else if(c=='}' && !stack.isEmpty() && stack.peek()=='{') stack.pop();\n    else if(c==']' && !stack.isEmpty() && stack.peek()=='[') stack.pop();\n    else return false;\n}\nreturn stack.isEmpty();</code></pre>" },
+        // ARQUITECTURA
+        { id: 18, category: "Arquitectura", question: "¿Qué es la arquitectura de software?", answer: "<p>Decisiones estructurales de alto nivel: componentes, comunicación, restricciones. Impacta mantenibilidad y escalabilidad.</p>" },
+        { id: 19, category: "Arquitectura", question: "Principios SOLID (al menos 3)", answer: "<p>Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion.</p>" },
+        { id: 20, category: "Arquitectura", question: "Microservicios vs Monolito", answer: "<p><strong>Monolito</strong>: simple al inicio, despliegue único.<br><strong>Microservicios</strong>: despliegue independiente, pero alta complejidad operativa.</p>" },
+        { id: 21, category: "Arquitectura", question: "Teorema CAP", answer: "<p>Consistencia, Disponibilidad, Tolerancia a particiones. Solo se pueden garantizar dos.</p>" },
+        // GIT
+        { id: 22, category: "Git", question: "git fetch vs git pull", answer: "<p><code>git fetch</code> descarga sin integrar. <code>git pull</code> = fetch + merge.</p>" },
+        { id: 23, category: "Git", question: "Conflicto de merge ¿cómo resolverlo?", answer: "<p>Editar el archivo marcado, eliminar marcadores <<<<, ====, >>>>, luego add y commit.</p>" },
+        { id: 24, category: "Git", question: "¿Qué es un Pull Request?", answer: "<p>Solicitud de fusión con revisión de código. Flujo: rama → PR → revisión → merge.</p>" },
+        { id: 25, category: "Git", question: ".gitignore ¿para qué sirve?", answer: "<p>Ignorar archivos temporales, credenciales, dependencias (node_modules, .env).</p>" },
+        // SQL
+        { id: 26, category: "SQL", question: "INNER JOIN vs LEFT JOIN", answer: "<p>INNER JOIN: solo filas coincidentes. LEFT JOIN: todas las filas izquierda + coincidencias (NULL si no hay).</p>" },
+        { id: 27, category: "SQL", question: "Propiedades ACID", answer: "<p>Atomicidad, Consistencia, Aislamiento, Durabilidad.</p>" },
+        { id: 28, category: "SQL", question: "DELETE vs TRUNCATE vs DROP", answer: "<p>DELETE: filas específicas (ROLLBACK). TRUNCATE: todas las filas rápido. DROP: elimina tabla.</p>" },
+        { id: 29, category: "SQL", question: "¿Qué es un índice?", answer: "<p>Estructura (B-Tree) que acelera búsquedas. Ralentiza escrituras.</p>" },
+        { id: 30, category: "SQL", question: "Diferencia CHAR vs VARCHAR", answer: "<p>CHAR longitud fija; VARCHAR variable (ahorra espacio).</p>" },
+        // PATRONES
+        { id: 31, category: "Patrones", question: "Patrón Singleton en Java", answer: "<p>Doble verificación con volatile o enum <code>Singleton { INSTANCE; }</code>.</p>" },
+        { id: 32, category: "Patrones", question: "Patrón Builder ¿cuándo usarlo?", answer: "<p>Objetos con muchos parámetros opcionales. Ej: <code>Usuario.builder().nombre(\"x\").build()</code>.</p>" },
+        { id: 33, category: "Patrones", question: "Patrón Strategy con lambdas", answer: "<p>Algoritmos intercambiables. Ej: <code>list.sort(Comparator.naturalOrder())</code>.</p>" },
+        { id: 34, category: "Patrones", question: "Dependency Injection en Spring", answer: "<p>Las dependencias se inyectan externamente. Preferir inyección por constructor.</p>" },
+        // SPRING BOOT
+        { id: 35, category: "Spring Boot", question: "¿Qué es Spring Boot?", answer: "<p>Framework que simplifica Spring con auto-configuración, servidor embebido y starters.</p>" },
+        { id: 36, category: "Spring Boot", question: "@SpringBootApplication ¿qué incluye?", answer: "<p>@Configuration, @EnableAutoConfiguration, @ComponentScan.</p>" },
+        { id: 37, category: "Spring Boot", question: "Spring Boot Actuator", answer: "<p>Endpoints de monitoreo: /actuator/health, /metrics, /env.</p>" },
+        { id: 38, category: "Spring Boot", question: "@Controller vs @RestController", answer: "<p>@RestController = @Controller + @ResponseBody → devuelve JSON directamente.</p>" },
+        { id: 39, category: "Spring Boot", question: "¿Qué es @Transactional?", answer: "<p>Manejo declarativo de transacciones. Rollback automático en RuntimeException.</p>" },
+        { id: 40, category: "Spring Boot", question: "JWT en Spring Security", answer: "<p>Token stateless en header Authorization. Se valida con filtro personalizado.</p>" }
+    ];
+
+    // Asignar ids únicos (ya tienen, pero por si acaso)
+    // Aseguramos que todos tengan id
+    // localStorage para progreso
+    let learnedSet = new Set(); // almacena ids aprendidas
+
+    // cargar desde localStorage
+    function loadProgress() {
+        const stored = localStorage.getItem("java_interview_learned");
+        if (stored) {
+            try {
+                const arr = JSON.parse(stored);
+                learnedSet = new Set(arr);
+            } catch(e) { learnedSet = new Set(); }
+        } else {
+            learnedSet = new Set();
+        }
+        updateProgressUI();
+    }
+
+    function saveProgress() {
+        const arr = Array.from(learnedSet);
+        localStorage.setItem("java_interview_learned", JSON.stringify(arr));
+        updateProgressUI();
+    }
+
+    function updateProgressUI() {
+        const total = questionsData.length;
+        const learned = learnedSet.size;
+        document.getElementById("learnedCount").innerText = learned;
+        document.getElementById("totalCount").innerText = total;
+        const percent = total === 0 ? 0 : (learned / total) * 100;
+        document.getElementById("progressFill").style.width = `${percent}%`;
+    }
+
+    function toggleLearned(questionId, isChecked) {
+        if (isChecked) {
+            learnedSet.add(questionId);
+        } else {
+            learnedSet.delete(questionId);
+        }
+        saveProgress();
+        renderQuestions(); // re-render para actualizar checkboxes y filtros
+    }
+
+    // Filtros y búsqueda
+    let activeCategory = "Todos";
+    let searchTerm = "";
+    let statusFilter = "all"; // all, pending, learned
+
+    // Obtener categorías únicas
+    const categoriesSet = [...new Set(questionsData.map(q => q.category))];
+
+    function renderQuestions() {
+        let filtered = questionsData.filter(q => {
+            const matchCat = activeCategory === "Todos" || q.category === activeCategory;
+            const matchSearch = searchTerm === "" ||
+                q.question.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                q.answer.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                q.category.toLowerCase().includes(searchTerm.toLowerCase());
+            if (!matchCat || !matchSearch) return false;
+            const isLearned = learnedSet.has(q.id);
+            if (statusFilter === "pending") return !isLearned;
+            if (statusFilter === "learned") return isLearned;
+            return true;
+        });
+
+        const container = document.getElementById("questionsContainer");
+        if (filtered.length === 0) {
+            container.innerHTML = `<div class="empty-state">✨ No hay preguntas con esos filtros. ¡Sigue estudiando!</div>`;
+            return;
+        }
+
+        container.innerHTML = filtered.map(q => {
+            const isChecked = learnedSet.has(q.id);
+            return `
+                <div class="question-card" data-id="${q.id}">
+                    <div class="card-header">
+                        <div class="question-info">
+                            <span class="category-badge">${escapeHtml(q.category)}</span>
+                            <div class="question-text">${escapeHtml(q.question)}</div>
+                        </div>
+                        <label class="learn-check" title="Marcar como aprendida">
+                            <input type="checkbox" ${isChecked ? "checked" : ""} data-id="${q.id}" class="learn-checkbox">
+                            <span>Aprendida</span>
+                        </label>
+                    </div>
+                    <details>
+                        <summary>📘 Ver respuesta</summary>
+                        <div class="answer-content">
+                            ${q.answer}
+                        </div>
+                    </details>
+                </div>
+            `;
+        }).join("");
+
+        // Añadir event listeners a los checkboxes
+        document.querySelectorAll(".learn-checkbox").forEach(cb => {
+            cb.addEventListener("change", (e) => {
+                e.stopPropagation();
+                const qid = parseInt(cb.getAttribute("data-id"));
+                toggleLearned(qid, cb.checked);
+            });
+        });
+    }
+
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function buildCategoryFilters() {
+        const container = document.getElementById("categoriesContainer");
+        let html = `<button class="cat-btn ${activeCategory === "Todos" ? "active" : ""}" data-cat="Todos">📌 Todos</button>`;
+        categoriesSet.forEach(cat => {
+            html += `<button class="cat-btn ${activeCategory === cat ? "active" : ""}" data-cat="${cat}">${cat}</button>`;
+        });
+        container.innerHTML = html;
+        document.querySelectorAll(".cat-btn").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                activeCategory = btn.getAttribute("data-cat");
+                buildCategoryFilters();
+                renderQuestions();
+            });
+        });
+    }
+
+    function initStatusFilters() {
+        const btns = document.querySelectorAll(".status-filter");
+        btns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                const newStatus = btn.getAttribute("data-status");
+                statusFilter = newStatus;
+                btns.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                renderQuestions();
+            });
+        });
+    }
+
+    // Reset progress
+    function resetProgress() {
+        if (confirm("⚠️ ¿Reiniciar todo el progreso? Se perderán todas las preguntas marcadas como aprendidas.")) {
+            learnedSet.clear();
+            saveProgress();
+            renderQuestions();
+        }
+    }
+
+    // Eventos y montaje
+    document.addEventListener("DOMContentLoaded", () => {
+        loadProgress();
+        buildCategoryFilters();
+        initStatusFilters();
+        renderQuestions();
+
+        const searchInput = document.getElementById("searchInput");
+        searchInput.addEventListener("input", (e) => {
+            searchTerm = e.target.value;
+            renderQuestions();
+        });
+
+        const resetBtn = document.getElementById("resetProgressBtn");
+        resetBtn.addEventListener("click", resetProgress);
+    });
+</script>
+</body>
+</html>
+```
